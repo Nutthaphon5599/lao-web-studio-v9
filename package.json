@@ -1,6 +1,6 @@
 {
-  "name": "lao-web-studio-v9-1",
-  "version": "9.2.0",
+  "name": "lao-web-studio-v9-3",
+  "version": "9.3.0",
   "private": true,
   "engines": {
     "node": ">=20.9.0"
