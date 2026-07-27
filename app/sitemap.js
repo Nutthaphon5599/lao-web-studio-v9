@@ -1,1 +1,2 @@
-export default function sitemap(){const base=process.env.NEXT_PUBLIC_SITE_URL||'https://soft-medovik-2191fa.netlify.app';return['','/lo','/th','/en'].map(path=>({url:`${base}${path}`,lastModified:new Date(),changeFrequency:'monthly',priority:path?0.9:1}))}
+import {projects} from '@/lib/content';
+export default function sitemap(){const base=process.env.NEXT_PUBLIC_SITE_URL||'https://soft-medovik-2191fa.netlify.app';const routes=['','/portfolio','/pricing','/contact'];return ['lo','th','en'].flatMap(locale=>[...routes.map(r=>({url:`${base}/${locale}${r}`,lastModified:new Date(),changeFrequency:'weekly',priority:r===''?1:.8})),...projects.map(p=>({url:`${base}/${locale}/portfolio/${p.slug}`,lastModified:new Date(),changeFrequency:'monthly',priority:.7}))])}
